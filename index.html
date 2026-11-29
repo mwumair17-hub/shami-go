@@ -129,12 +129,8 @@
     .summary-line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.92rem; }
     .total-line { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e5e7eb; font-weight: 800; font-size: 1.05rem; color: var(--primary); }
     .order-btn {
-      width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 12px;
+      width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px;
       background: #16a34a; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer;
-    }
-    .order-btn.secondary {
-      background: #0f766e;
-      margin-top: 8px;
     }
   </style>
 </head>
@@ -212,12 +208,7 @@
       <div class="summary-line"><span>Delivery Charges (Chowk Azam)</span><span id="delivery">Rs. 100</span></div>
       <div class="total-line"><span>Total</span><span id="total">Rs. 100</span></div>
 
-      <button type="button" class="order-btn" onclick="sendWhatsAppOrder('923377292931')">
-        Order on WhatsApp 1 (0337-7292931)
-      </button>
-      <button type="button" class="order-btn secondary" onclick="sendWhatsAppOrder('923447405673')">
-        Order on WhatsApp 2 (0344-7405673)
-      </button>
+      <button type="button" class="order-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp (0337-7292931)</button>
     </div>
   </div>
 
@@ -277,7 +268,7 @@
       }
     }
 
-    function sendWhatsAppOrder(phoneNumber = '923377292931') {
+    function sendWhatsAppOrder() {
       const subtotal = state.fried * PRICES.fried + state.frozen * PRICES.frozen;
       if (subtotal === 0) {
         alert('Please add at least one Fried or Frozen Shami Kabab.');
@@ -301,7 +292,7 @@
       msg += `Address: ${address}\n`;
       if (state.locationUrl) msg += `Location: ${state.locationUrl}\n`;
 
-      const url = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(msg);
+      const url = 'https://wa.me/923377292931?text=' + encodeURIComponent(msg);
       window.open(url, '_blank');
     }
   </script>
