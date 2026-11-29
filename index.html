@@ -3,17 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shami Go — Ghar Jesa Zaika, Seedha Aap Ke Darwaze Par</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;600;700&display=swap" rel="stylesheet" />
+  <title>Shami Go — Chowk Azam</title>
   <style>
     :root {
       --bg: #fffaf5;
       --card: #ffffff;
       --primary: #b91c1c;
       --primary-dark: #991b1b;
-      --accent: #d97706;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #f3e8dc;
@@ -33,15 +29,17 @@
     }
     header h1 { font-size: 1.7rem; letter-spacing: 0.5px; }
     header p { font-size: 0.9rem; opacity: 0.92; margin-top: 4px; }
-    .urdu-sub {
+    .urdu-text {
       direction: rtl;
-      font-family: 'Noto Nastaliq Urdu', system-ui, sans-serif;
-      font-size: 1.02rem;
+      font-family: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Urdu Typesetting", Tahoma, Arial, sans-serif;
+      line-height: 1.9;
+    }
+    header .urdu-text {
+      color: #fef3c7;
+      font-size: 1.05rem;
       font-weight: 600;
-      line-height: 2;
       margin-top: 4px;
     }
-    header .urdu-sub { color: #fef3c7; }
     .container { max-width: 640px; margin: 16px auto; padding: 0 14px; }
     .banner {
       background: #fef3c7;
@@ -56,12 +54,9 @@
       line-height: 1.45;
     }
     .banner-urdu {
-      direction: rtl;
-      font-family: 'Noto Nastaliq Urdu', system-ui, sans-serif;
-      font-size: 0.96rem;
-      font-weight: 600;
-      line-height: 1.95;
       color: #78350f;
+      font-size: 0.98rem;
+      font-weight: 600;
       margin-top: 4px;
     }
     .item-card {
@@ -116,11 +111,8 @@
     }
     .area-note { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
     .area-note-urdu {
-      direction: rtl;
-      font-family: 'Noto Nastaliq Urdu', system-ui, sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--primary-dark);
-      line-height: 1.9;
       margin-top: 2px;
     }
     .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -137,8 +129,12 @@
     .summary-line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.92rem; }
     .total-line { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e5e7eb; font-weight: 800; font-size: 1.05rem; color: var(--primary); }
     .order-btn {
-      width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px;
+      width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 12px;
       background: #16a34a; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .order-btn.secondary {
+      background: #0f766e;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -146,13 +142,13 @@
   <header>
     <h1>Shami Go</h1>
     <p>Ghar Jesa Zaika, Seedha Aap Ke Darwaze Par — Chowk Azam</p>
-    <div class="urdu-sub">گھر جیسا ذائقہ، سیدھا آپ کے دروازے پر • چوک اعظم</div>
+    <div class="urdu-text">گھر جیسا ذائقہ، سیدھا آپ کے دروازے پر • چوک اعظم</div>
   </header>
 
   <div class="container">
     <div class="banner">
       <div id="deliveryBanner">Delivery in Chowk Azam Only | Free Delivery on Rs. 800+ (Below Rs. 800: Rs. 100)</div>
-      <div class="banner-urdu" id="deliveryBannerUrdu">ڈلیوری صرف چوک اعظم میں • Rs. 800+ پر فری ڈلیوری (اس سے کم پر Rs. 100)</div>
+      <div class="urdu-text banner-urdu" id="deliveryBannerUrdu">ڈلیوری صرف چوک اعظم میں • Rs. 800+ پر فری ڈلیوری (اس سے کم پر Rs. 100)</div>
     </div>
 
     <div class="item-card">
@@ -199,7 +195,7 @@
         <label for="custAddress">Delivery Address (Chowk Azam)</label>
         <textarea id="custAddress" rows="2" placeholder="Street, mohalla, house number, landmark in Chowk Azam"></textarea>
         <div class="area-note">Delivery currently available within Chowk Azam only.</div>
-        <div class="area-note-urdu">فی الحال ڈلیوری صرف چوک اعظم کے اندر دستیاب ہے۔</div>
+        <div class="urdu-text area-note-urdu">فی الحال ڈلیوری صرف چوک اعظم کے اندر دستیاب ہے۔</div>
         <button type="button" class="loc-btn" onclick="shareLocation()">Share My Current Location (GPS)</button>
         <div class="loc-status" id="locStatus"></div>
       </div>
@@ -216,7 +212,12 @@
       <div class="summary-line"><span>Delivery Charges (Chowk Azam)</span><span id="delivery">Rs. 100</span></div>
       <div class="total-line"><span>Total</span><span id="total">Rs. 100</span></div>
 
-      <button type="button" class="order-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp (0337-7292931)</button>
+      <button type="button" class="order-btn" onclick="sendWhatsAppOrder('923377292931')">
+        Order on WhatsApp 1 (0337-7292931)
+      </button>
+      <button type="button" class="order-btn secondary" onclick="sendWhatsAppOrder('923447405673')">
+        Order on WhatsApp 2 (0344-7405673)
+      </button>
     </div>
   </div>
 
@@ -276,7 +277,7 @@
       }
     }
 
-    function sendWhatsAppOrder() {
+    function sendWhatsAppOrder(phoneNumber = '923377292931') {
       const subtotal = state.fried * PRICES.fried + state.frozen * PRICES.frozen;
       if (subtotal === 0) {
         alert('Please add at least one Fried or Frozen Shami Kabab.');
@@ -300,7 +301,7 @@
       msg += `Address: ${address}\n`;
       if (state.locationUrl) msg += `Location: ${state.locationUrl}\n`;
 
-      const url = 'https://wa.me/923377292931?text=' + encodeURIComponent(msg);
+      const url = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(msg);
       window.open(url, '_blank');
     }
   </script>
