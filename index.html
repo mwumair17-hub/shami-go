@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shami Go — Ghar Jesa Zaika, Seedha Aap Ke Darwaze Par</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --card: #ffffff;
+      --primary: #b91c1c;
+      --primary-dark: #991b1b;
+      --accent: #d97706;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #f3e8dc;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 100px; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 1.7rem; letter-spacing: 0.5px; }
+    header p { font-size: 0.9rem; opacity: 0.92; margin-top: 4px; }
+    .container { max-width: 640px; margin: 16px auto; padding: 0 14px; }
+    .banner {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .item-info h2 { font-size: 1.05rem; margin-bottom: 4px; }
+    .item-info p { font-size: 0.85rem; color: var(--muted); }
+    .price { color: var(--primary); font-weight: 700; font-size: 1rem; margin-top: 6px; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid #d1d5db;
+      background: #fff; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
+    .qty-btn.add { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .qty-val { min-width: 22px; text-align: center; font-weight: 700; }
+    .checkout-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .checkout-box h3 { margin-bottom: 12px; font-size: 1.1rem; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 0.95rem;
+    }
+    .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pay-btn {
+      padding: 10px; border: 1.5px solid #d1d5db; border-radius: 10px; background: #fff;
+      font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    .pay-btn.active { border-color: var(--primary); background: #fef2f2; color: var(--primary); }
+    .loc-btn {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px dashed var(--primary);
+      background: #fff5f5; color: var(--primary); font-weight: 600; cursor: pointer; margin-top: 6px;
+    }
+    .loc-status { font-size: 0.82rem; color: var(--success); margin-top: 6px; word-break: break-all; }
+    .summary-line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.92rem; }
+    .total-line { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e5e7eb; font-weight: 800; font-size: 1.05rem; color: var(--primary); }
+    .order-btn {
+      width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px;
+      background: #16a34a; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Shami Go</h1>
+    <p>Ghar Jesa Zaika, Seedha Aap Ke Darwaze Par</p>
+  </header>
+
+  <div class="container">
+    <div class="banner" id="deliveryBanner">Free Delivery on orders Rs. 800+ | Below Rs. 800: Rs. 100 delivery</div>
+
+    <div class="item-card">
+      <div class="item-info">
+        <h2>Fried Shami Kabab</h2>
+        <p>Freshly fried, crispy outside and tender inside</p>
+        <div class="price">Rs. 80 / piece</div>
+      </div>
+      <div class="qty-box">
+        <button class="qty-btn" onclick="changeQty('fried', -1)">-</button>
+        <span class="qty-val" id="qty-fried">0</span>
+        <button class="qty-btn add" onclick="changeQty('fried', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="item-info">
+        <h2>Frozen Shami Kabab</h2>
+        <p>Store in freezer and fry anytime at home</p>
+        <div class="price">Rs. 70 / piece</div>
+      </div>
+      <div class="qty-box">
+        <button class="qty-btn" onclick="changeQty('frozen', -1)">-</button>
+        <span class="qty-val" id="qty-frozen">0</span>
+        <button class="qty-btn add" onclick="changeQty('frozen', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="checkout-box">
+      <h3>Checkout Details</h3>
+
+      <div class="field">
+        <label for="custName">Your Name</label>
+        <input type="text" id="custName" placeholder="Enter your name" />
+      </div>
+
+      <div class="field">
+        <label for="custAddress">Delivery Address</label>
+        <textarea id="custAddress" rows="2" placeholder="Street, house number, landmark"></textarea>
+        <button type="button" class="loc-btn" onclick="shareLocation()">Share My Current Location (GPS)</button>
+        <div class="loc-status" id="locStatus"></div>
+      </div>
+
+      <div class="field">
+        <label>Payment Method</label>
+        <div class="pay-options">
+          <button type="button" class="pay-btn active" id="pay-cod" onclick="selectPayment('Cash on Delivery')">Cash on Delivery</button>
+          <button type="button" class="pay-btn" id="pay-ep" onclick="selectPayment('EasyPaisa')">EasyPaisa</button>
+        </div>
+      </div>
+
+      <div class="summary-line"><span>Subtotal</span><span id="subtotal">Rs. 0</span></div>
+      <div class="summary-line"><span>Delivery Charges</span><span id="delivery">Rs. 100</span></div>
+      <div class="total-line"><span>Total</span><span id="total">Rs. 100</span></div>
+
+      <button type="button" class="order-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp (0337-7292931)</button>
+    </div>
+  </div>
+
+  <script>
+    const PRICES = { fried: 80, frozen: 70 };
+    const state = { fried: 0, frozen: 0, payment: 'Cash on Delivery', locationUrl: '' };
+
+    function changeQty(type, delta) {
+      state[type] = Math.max(0, state[type] + delta);
+      document.getElementById('qty-' + type).textContent = state[type];
+      updateTotals();
+    }
+
+    function selectPayment(method) {
+      state.payment = method;
+      document.getElementById('pay-cod').classList.toggle('active', method === 'Cash on Delivery');
+      document.getElementById('pay-ep').classList.toggle('active', method === 'EasyPaisa');
+    }
+
+    function shareLocation() {
+      const status = document.getElementById('locStatus');
+      if (!navigator.geolocation) {
+        status.textContent = 'Geolocation is not supported on this browser.';
+        return;
+      }
+      status.textContent = 'Fetching GPS location...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          state.locationUrl = `https://maps.google.com/?q=${latitude},${longitude}`;
+          status.textContent = 'Location captured: ' + state.locationUrl;
+        },
+        () => {
+          status.textContent = 'Location permission denied. Please allow location or type your address.';
+        }
+      );
+    }
+
+    function updateTotals() {
+      const subtotal = state.fried * PRICES.fried + state.frozen * PRICES.frozen;
+      const delivery = subtotal === 0 ? 100 : (subtotal >= 800 ? 0 : 100);
+      const total = subtotal + delivery;
+      document.getElementById('subtotal').textContent = 'Rs. ' + subtotal;
+      document.getElementById('delivery').textContent = delivery === 0 ? 'FREE' : 'Rs. ' + delivery;
+      document.getElementById('total').textContent = 'Rs. ' + total;
+      const banner = document.getElementById('deliveryBanner');
+      if (subtotal >= 800) {
+        banner.textContent = 'Congratulations! You unlocked FREE Delivery.';
+      } else if (subtotal > 0) {
+        banner.textContent = `Add Rs. ${800 - subtotal} more for FREE Delivery (currently Rs. 100 delivery).`;
+      } else {
+        banner.textContent = 'Free Delivery on orders Rs. 800+ | Below Rs. 800: Rs. 100 delivery';
+      }
+    }
+
+    function sendWhatsAppOrder() {
+      const subtotal = state.fried * PRICES.fried + state.frozen * PRICES.frozen;
+      if (subtotal === 0) {
+        alert('Please add at least one Fried or Frozen Shami Kabab.');
+        return;
+      }
+      const name = document.getElementById('custName').value.trim() || 'Not provided';
+      const address = document.getElementById('custAddress').value.trim() || 'Not provided';
+      const delivery = subtotal >= 800 ? 0 : 100;
+      const total = subtotal + delivery;
+      const orderId = '#SG-' + Math.floor(1000 + Math.random() * 9000);
+
+      let msg = `*Shami Go Order (${orderId})*\n`;
+      msg += `Name: ${name}\n`;
+      if (state.fried > 0) msg += `Fried Shami Kabab x ${state.fried} = Rs. ${state.fried * PRICES.fried}\n`;
+      if (state.frozen > 0) msg += `Frozen Shami Kabab x ${state.frozen} = Rs. ${state.frozen * PRICES.frozen}\n`;
+      msg += `Subtotal: Rs. ${subtotal}\n`;
+      msg += `Delivery: ${delivery === 0 ? 'FREE' : 'Rs. ' + delivery}\n`;
+      msg += `*Total: Rs. ${total}*\n`;
+      msg += `Payment: ${state.payment}\n`;
+      msg += `Address: ${address}\n`;
+      if (state.locationUrl) msg += `Location: ${state.locationUrl}\n`;
+
+      const url = 'https://wa.me/923377292931?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
