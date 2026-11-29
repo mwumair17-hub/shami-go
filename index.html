@@ -54,6 +54,20 @@
       gap: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .item-thumb {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
     .item-info h2 { font-size: 1.05rem; margin-bottom: 4px; }
     .item-info p { font-size: 0.85rem; color: var(--muted); }
     .price { color: var(--primary); font-weight: 700; font-size: 1rem; margin-top: 6px; }
@@ -107,10 +121,13 @@
     <div class="banner" id="deliveryBanner">Free Delivery on orders Rs. 800+ | Below Rs. 800: Rs. 100 delivery</div>
 
     <div class="item-card">
-      <div class="item-info">
-        <h2>Fried Shami Kabab</h2>
-        <p>Freshly fried, crispy outside and tender inside</p>
-        <div class="price">Rs. 80 / piece</div>
+      <div class="item-left">
+        <img src="fried-shami.jpg" alt="Fried Shami Kabab" class="item-thumb" />
+        <div class="item-info">
+          <h2>Fried Shami Kabab</h2>
+          <p>Freshly fried, crispy outside and tender inside</p>
+          <div class="price">Rs. 80 / piece</div>
+        </div>
       </div>
       <div class="qty-box">
         <button class="qty-btn" onclick="changeQty('fried', -1)">-</button>
@@ -120,10 +137,12 @@
     </div>
 
     <div class="item-card">
-      <div class="item-info">
-        <h2>Frozen Shami Kabab</h2>
-        <p>Store in freezer and fry anytime at home</p>
-        <div class="price">Rs. 70 / piece</div>
+      <div class="item-left">
+        <div class="item-info">
+          <h2>Frozen Shami Kabab</h2>
+          <p>Store in freezer and fry anytime at home</p>
+          <div class="price">Rs. 70 / piece</div>
+        </div>
       </div>
       <div class="qty-box">
         <button class="qty-btn" onclick="changeQty('frozen', -1)">-</button>
