@@ -41,6 +41,7 @@
       margin-bottom: 16px;
       text-align: center;
       font-weight: 600;
+      line-height: 1.45;
     }
     .item-card {
       background: var(--card);
@@ -92,6 +93,7 @@
     .field input, .field textarea {
       width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 0.95rem;
     }
+    .area-note { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
     .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pay-btn {
       padding: 10px; border: 1.5px solid #d1d5db; border-radius: 10px; background: #fff;
@@ -114,11 +116,11 @@
 <body>
   <header>
     <h1>Shami Go</h1>
-    <p>Ghar Jesa Zaika, Seedha Aap Ke Darwaze Par</p>
+    <p>Ghar Jesa Zaika, Seedha Aap Ke Darwaze Par — Chowk Azam</p>
   </header>
 
   <div class="container">
-    <div class="banner" id="deliveryBanner">Free Delivery on orders Rs. 800+ | Below Rs. 800: Rs. 100 delivery</div>
+    <div class="banner" id="deliveryBanner">Delivery in Chowk Azam Only | Free Delivery on Rs. 800+ (Below Rs. 800: Rs. 100)</div>
 
     <div class="item-card">
       <div class="item-left">
@@ -161,8 +163,9 @@
       </div>
 
       <div class="field">
-        <label for="custAddress">Delivery Address</label>
-        <textarea id="custAddress" rows="2" placeholder="Street, house number, landmark"></textarea>
+        <label for="custAddress">Delivery Address (Chowk Azam)</label>
+        <textarea id="custAddress" rows="2" placeholder="Street, mohalla, house number, landmark in Chowk Azam"></textarea>
+        <div class="area-note">Delivery currently available within Chowk Azam only.</div>
         <button type="button" class="loc-btn" onclick="shareLocation()">Share My Current Location (GPS)</button>
         <div class="loc-status" id="locStatus"></div>
       </div>
@@ -176,7 +179,7 @@
       </div>
 
       <div class="summary-line"><span>Subtotal</span><span id="subtotal">Rs. 0</span></div>
-      <div class="summary-line"><span>Delivery Charges</span><span id="delivery">Rs. 100</span></div>
+      <div class="summary-line"><span>Delivery Charges (Chowk Azam)</span><span id="delivery">Rs. 100</span></div>
       <div class="total-line"><span>Total</span><span id="total">Rs. 100</span></div>
 
       <button type="button" class="order-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp (0337-7292931)</button>
@@ -227,11 +230,11 @@
       document.getElementById('total').textContent = 'Rs. ' + total;
       const banner = document.getElementById('deliveryBanner');
       if (subtotal >= 800) {
-        banner.textContent = 'Congratulations! You unlocked FREE Delivery.';
+        banner.textContent = 'Chowk Azam Delivery: Congratulations! You unlocked FREE Delivery.';
       } else if (subtotal > 0) {
-        banner.textContent = `Add Rs. ${800 - subtotal} more for FREE Delivery (currently Rs. 100 delivery).`;
+        banner.textContent = `Chowk Azam Delivery: Add Rs. ${800 - subtotal} more for FREE Delivery (currently Rs. 100).`;
       } else {
-        banner.textContent = 'Free Delivery on orders Rs. 800+ | Below Rs. 800: Rs. 100 delivery';
+        banner.textContent = 'Delivery in Chowk Azam Only | Free Delivery on Rs. 800+ (Below Rs. 800: Rs. 100)';
       }
     }
 
@@ -248,6 +251,7 @@
       const orderId = '#SG-' + Math.floor(1000 + Math.random() * 9000);
 
       let msg = `*Shami Go Order (${orderId})*\n`;
+      msg += `Area: Chowk Azam\n`;
       msg += `Name: ${name}\n`;
       if (state.fried > 0) msg += `Fried Shami Kabab x ${state.fried} = Rs. ${state.fried * PRICES.fried}\n`;
       if (state.frozen > 0) msg += `Frozen Shami Kabab x ${state.frozen} = Rs. ${state.frozen * PRICES.frozen}\n`;
