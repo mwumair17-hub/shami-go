@@ -1,455 +1,629 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shami Go — شامی گو</title>
+  <title>Shami Go — Fresh Fried & Frozen Shami Kababs | Chowk Azam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8f5fc;
+      --primary: #4a154b;
+      --primary-dark: #2f0b30;
+      --primary-light: #7c2d7e;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --bg: #faf6fb;
       --card: #ffffff;
-      --purple-dark: #3b0764;
-      --purple: #6b21a8;
-      --purple-mid: #7e22ce;
-      --purple-soft: #f3e8ff;
-      --purple-border: #d8b4fe;
-      --gold: #eab308;
-      --gold-soft: #fef9c3;
-      --text: #1e1b2e;
-      --muted: #5b5470;
-      --green: #15803d;
+      --text: #1f1721;
+      --muted: #6b5b6e;
+      --border: #eadced;
+      --success: #16a34a;
+      --whatsapp: #25d366;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
+
     body {
-      background: linear-gradient(180deg, #f8f5fc 0%, #ede9fe 100%);
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
       color: var(--text);
-      padding-bottom: 70px;
-      min-height: 100vh;
-    }
-    .ur {
-      direction: rtl;
-      text-align: right;
-      font-size: 1rem;
-      margin-top: 3px;
-    }
-    .ur-c {
-      direction: rtl;
-      text-align: center;
-      font-size: 1rem;
-      margin-top: 4px;
+      line-height: 1.5;
+      padding-bottom: 40px;
     }
 
+    .urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      line-height: 2;
+    }
+
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Header */
     header {
-      background: linear-gradient(135deg, #2e1065 0%, #581c87 55%, #7e22ce 100%);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
       color: #fff;
-      padding: 22px 16px;
       text-align: center;
-      border-bottom: 4px solid var(--gold);
-      box-shadow: 0 6px 20px rgba(59, 7, 100, 0.22);
-    }
-    header h1 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    }
-    header p {
-      color: #f3e8ff;
-      margin-top: 4px;
-      font-size: 0.93rem;
-      font-weight: 500;
-    }
-    header .ur-c {
-      color: #fde047;
-      font-weight: 700;
+      padding: 28px 16px 36px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 10px 25px rgba(74, 21, 75, 0.25);
+      position: relative;
+      overflow: hidden;
     }
 
+    .badge-area {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    header .tagline {
+      font-size: 14px;
+      color: #f3e5f5;
+      margin-bottom: 6px;
+    }
+
+    header .urdu-tagline {
+      font-size: 17px;
+      color: #fde68a;
+      margin-top: 2px;
+    }
+
+    /* Container */
     .container {
-      max-width: 640px;
-      margin: 18px auto;
+      max-width: 680px;
+      margin: -18px auto 0;
       padding: 0 14px;
     }
 
-    .banner {
-      background: linear-gradient(90deg, #f3e8ff, #fef9c3, #f3e8ff);
-      border: 1.5px solid var(--purple-border);
-      color: var(--purple-dark);
-      padding: 12px 14px;
-      border-radius: 14px;
+    /* Delivery Banner */
+    .delivery-banner {
+      background: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 12px 16px;
       text-align: center;
-      font-weight: 700;
-      margin-bottom: 18px;
-      font-size: 0.9rem;
-      box-shadow: 0 4px 12px rgba(107, 33, 168, 0.08);
+      box-shadow: 0 6px 18px rgba(74, 21, 75, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .delivery-banner p {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .delivery-banner .urdu-note {
+      font-size: 14px;
+      color: #92400e;
+      margin-top: 2px;
+    }
+
+    /* Menu Cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 560px) {
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     .card {
       background: var(--card);
-      border: 1.5px solid var(--purple-border);
-      border-left: 5px solid var(--purple);
-      border-radius: 16px;
-      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(74, 21, 75, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: #f3e8f4;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .card-title-urdu {
+      font-size: 16px;
+      color: var(--primary-light);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f7eff8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .qty-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .qty-value {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-width: 32px;
+      text-align: center;
+    }
+
+    /* Order Form & Summary */
+    .order-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 8px 24px rgba(74, 21, 75, 0.08);
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
       margin-bottom: 14px;
       display: flex;
-      gap: 13px;
       align-items: center;
-      box-shadow: 0 6px 16px rgba(88, 28, 135, 0.07);
+      justify-content: space-between;
     }
-    .thumb {
-      width: 112px;
-      height: 112px;
-      object-fit: cover;
-      border-radius: 12px;
-      flex-shrink: 0;
-      border: 2px solid var(--purple-border);
-    }
-    .info {
-      flex: 1;
-    }
-    .info h2 {
-      font-size: 1.05rem;
-      color: var(--purple-dark);
-      font-weight: 800;
-    }
-    .info p {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .bottom-row {
+
+    .summary-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--purple-border);
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .price {
-      font-weight: 800;
-      color: var(--purple);
-      background: var(--purple-soft);
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-    }
-    .qty-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn {
-      width: 33px;
-      height: 33px;
-      border-radius: 9px;
-      border: 1.5px solid var(--purple-border);
-      background: var(--purple-soft);
-      color: var(--purple-dark);
-      font-size: 1.15rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn.add {
-      background: linear-gradient(135deg, var(--purple), var(--purple-mid));
-      color: #fff;
-      border-color: var(--purple-dark);
-    }
-    .qty {
-      min-width: 24px;
-      text-align: center;
-      font-weight: 800;
-      color: var(--purple-dark);
-    }
-
-    .box {
-      background: var(--card);
-      border: 1.5px solid var(--purple-border);
-      border-top: 4px solid var(--purple);
-      border-radius: 18px;
-      padding: 18px;
-      margin-top: 18px;
-      box-shadow: 0 8px 20px rgba(59, 7, 100, 0.08);
-    }
-    .box h3 {
-      color: var(--purple-dark);
-      margin-bottom: 12px;
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-    .field {
-      margin-bottom: 12px;
-    }
-    .field label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--purple-dark);
-    }
-    .field input, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--purple-border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #fdfcff;
-    }
-    .field input:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--purple);
-      background: #fff;
-    }
-
-    .pay-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .pay-btn {
-      padding: 10px;
-      border: 1.5px solid var(--purple-border);
-      border-radius: 10px;
-      background: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 14px;
+      padding: 6px 0;
       color: var(--text);
     }
-    .pay-btn.active {
-      border-color: var(--purple);
-      background: var(--purple-soft);
-      color: var(--purple-dark);
+
+    .summary-row.muted {
+      color: var(--muted);
     }
 
-    .loc-btn {
-      width: 100%;
-      padding: 10px;
-      margin-top: 7px;
-      border: 1.5px dashed var(--purple);
-      background: var(--purple-soft);
-      color: var(--purple-dark);
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
+    .summary-divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 10px 0;
     }
-    .loc-msg {
-      font-size: 0.82rem;
-      color: var(--green);
-      margin-top: 6px;
-      word-break: break-all;
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      padding-top: 4px;
+    }
+
+    .free-badge {
+      background: #dcfce7;
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .form-group {
+      margin-top: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fdfbfe;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .location-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .gps-btn {
+      background: #f3e8f4;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .gps-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .gps-status {
+      font-size: 12.5px;
+      color: var(--success);
       font-weight: 600;
     }
 
-    .summary-box {
-      background: #f8f5fc;
-      border: 1px solid var(--purple-border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 8px;
-    }
-    .line {
+    .whatsapp-btn {
+      width: 100%;
+      margin-top: 18px;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
       display: flex;
-      justify-content: space-between;
-      margin: 6px 0;
-      font-size: 0.92rem;
-    }
-    .total {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--purple-border);
-      font-weight: 800;
-      font-size: 1.06rem;
-      color: var(--purple-dark);
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, background 0.2s;
     }
 
-    .order-btn {
-      width: 100%;
-      margin-top: 14px;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(21, 128, 61, 0.25);
+    .whatsapp-btn:hover {
+      background: #1ebe5d;
+      transform: translateY(-1px);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 12.5px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
+
   <header>
+    <div class="badge-area">📍 Delivery Only in Chowk Azam</div>
     <h1>Shami Go</h1>
-    <p>Ghar Jesa Zaika, Seedha Aap Ke Darwaze Par</p>
-    <div class="ur-c">گھر جیسا ذائقہ، سیدھا آپ کے دروازے پر</div>
+    <p class="tagline">Ghar Jesa Zaika — Freshly Made Fried & Frozen Shami Kababs</p>
+    <p class="urdu urdu-tagline">گھر جیسا ذائقہ — تازہ فرائیڈ اور فروزن شامی کباب</p>
   </header>
 
   <div class="container">
-    <div class="banner" id="banner">
-      <div id="bEn">Free Delivery on 12+ Kababs | Below 12 Kababs: Rs. 100 delivery</div>
-      <div class="ur-c" id="bUr">12 یا اس سے زیادہ کباب پر مفت ڈلیوری | 12 سے کم پر 100 روپے ڈلیوری</div>
+    <div class="delivery-banner">
+      <p>🚚 FREE Delivery on 12+ Kababs | Rs. 100 Delivery Below 12</p>
+      <p class="urdu urdu-note">12 یا اس سے زیادہ کباب پر فری ڈلیوری (12 سے کم پر 100 روپے)</p>
     </div>
 
-    <div class="card">
-      <img src="fried-shami.jpg" alt="Fried Shami Kabab" class="thumb" />
-      <div class="info">
-        <h2>Fried Shami Kabab / فرائیڈ شامی کباب</h2>
-        <p>Freshly fried, crispy outside and tender inside</p>
-        <p class="ur">تازہ تلے ہوئے، باہر سے خستہ اور اندر سے نرم کباب</p>
-        <div class="bottom-row">
-          <div class="price">Rs. 80 / piece (فی کباب)</div>
-          <div class="qty-box">
-            <button type="button" class="btn" onclick="changeQty('fried', -1)">-</button>
-            <span class="qty" id="qty-fried">0</span>
-            <button type="button" class="btn add" onclick="changeQty('fried', 1)">+</button>
+    <!-- Menu Items -->
+    <div class="menu-grid">
+      <!-- Fried Shami Kabab -->
+      <div class="card">
+        <div>
+          <div class="card-img-wrap">
+            <img src="fried-shami.jpg" alt="Fried Shami Kabab" onerror="this.src='https://placehold.co/600x400/4a154b/ffffff?text=Fried+Shami+Kabab'" />
+            <span class="price-pill">Rs. 80 / pc</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Fried Shami Kabab</h2>
+            <p class="urdu card-title-urdu">فرائیڈ شامی کباب</p>
+            <p class="card-desc">Hot, freshly fried crispy shami kababs ready to eat.</p>
+          </div>
+        </div>
+        <div class="card-body" style="padding-top: 0;">
+          <div class="qty-control">
+            <button type="button" class="qty-btn" onclick="updateQty('fried', -1)">−</button>
+            <span class="qty-value" id="fried-qty">0</span>
+            <button type="button" class="qty-btn" onclick="updateQty('fried', 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frozen Shami Kabab -->
+      <div class="card">
+        <div>
+          <div class="card-img-wrap">
+            <img src="frozen-shami.jpg" alt="Frozen Shami Kabab" onerror="this.src='https://placehold.co/600x400/7c2d7e/ffffff?text=Frozen+Shami+Kabab'" />
+            <span class="price-pill">Rs. 70 / pc</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Frozen Shami Kabab</h2>
+            <p class="urdu card-title-urdu">فروزن شامی کباب</p>
+            <p class="card-desc">Store in freezer and fry anytime at home in minutes.</p>
+          </div>
+        </div>
+        <div class="card-body" style="padding-top: 0;">
+          <div class="qty-control">
+            <button type="button" class="qty-btn" onclick="updateQty('frozen', -1)">−</button>
+            <span class="qty-value" id="frozen-qty">0</span>
+            <button type="button" class="qty-btn" onclick="updateQty('frozen', 1)">+</button>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <img src="frozen-shami.jpg" alt="Frozen Shami Kabab" class="thumb" />
-      <div class="info">
-        <h2>Frozen Shami Kabab / فروزن شامی کباب</h2>
-        <p>Store in freezer and fry anytime at home</p>
-        <p class="ur">فریزر میں رکھیں اور گھر میں جب چاہیں فرائی کریں</p>
-        <div class="bottom-row">
-          <div class="price">Rs. 70 / piece (فی کباب)</div>
-          <div class="qty-box">
-            <button type="button" class="btn" onclick="changeQty('frozen', -1)">-</button>
-            <span class="qty" id="qty-frozen">0</span>
-            <button type="button" class="btn add" onclick="changeQty('frozen', 1)">+</button>
-          </div>
+    <!-- Order Details & Summary -->
+    <div class="order-box">
+      <div class="section-heading">
+        <span>Your Order Summary</span>
+        <span class="urdu" style="font-size: 16px;">آرڈر کی تفصیل</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Fried Shami Kabab (<span id="sum-fried-count">0</span> × Rs. 80)</span>
+        <strong>Rs. <span id="sum-fried-total">0</span></strong>
+      </div>
+      <div class="summary-row">
+        <span>Frozen Shami Kabab (<span id="sum-frozen-count">0</span> × Rs. 70)</span>
+        <strong>Rs. <span id="sum-frozen-total">0</span></strong>
+      </div>
+      <div class="summary-row muted">
+        <span>Delivery Charges (Chowk Azam)</span>
+        <span id="delivery-fee-text">Rs. 0</span>
+      </div>
+
+      <hr class="summary-divider" />
+
+      <div class="summary-total">
+        <span>Total Bill</span>
+        <span>Rs. <span id="grand-total">0</span></span>
+      </div>
+
+      <div class="form-group">
+        <label for="cust-name">Your Name / آپ کا نام *</label>
+        <input type="text" id="cust-name" placeholder="Enter your name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="cust-phone">Mobile Number / موبائل نمبر *</label>
+        <input type="tel" id="cust-phone" placeholder="03XX-XXXXXXX" required />
+      </div>
+
+      <div class="form-group">
+        <label for="cust-address">Complete Address in Chowk Azam / مکمل پتہ *</label>
+        <textarea id="cust-address" rows="2" placeholder="Mohalla, Street, Near Landmark (Chowk Azam)"></textarea>
+        <div class="location-row">
+          <button type="button" class="gps-btn" onclick="getGPSLocation()">📍 Share Live GPS Location</button>
+          <span class="gps-status" id="gps-status"></span>
         </div>
       </div>
+
+      <button type="button" class="whatsapp-btn" onclick="sendWhatsAppOrder()">
+        Order on WhatsApp (<span class="ltr-num" dir="ltr">0349-7220724</span>)
+      </button>
     </div>
 
-    <div class="box">
-      <h3>Checkout Details / آرڈر کی تفصیل</h3>
-
-      <div class="field">
-        <label for="custName">Your Name / آپ کا نام</label>
-        <input type="text" id="custName" placeholder="Enter your name / اپنا نام لکھیں" />
-      </div>
-
-      <div class="field">
-        <label for="custAddress">Delivery Address / ڈلیوری کا پتہ</label>
-        <textarea id="custAddress" rows="2" placeholder="Street, house number, landmark / گلی، مکان نمبر، نشانی"></textarea>
-        <button type="button" class="loc-btn" onclick="shareLocation()">Share My Current Location / لوکیشن بھیجیں</button>
-        <div class="loc-msg" id="locStatus"></div>
-      </div>
-
-      <div class="field">
-        <label>Payment Method / ادائیگی کا طریقہ</label>
-        <div class="pay-grid">
-          <button type="button" class="pay-btn active" id="pay-cod" onclick="selectPayment('Cash on Delivery')">Cash on Delivery / کیش آن ڈلیوری</button>
-          <button type="button" class="pay-btn" id="pay-ep" onclick="selectPayment('EasyPaisa')">EasyPaisa / ایزی پیسہ</button>
-        </div>
-      </div>
-
-      <div class="summary-box">
-        <div class="line"><span>Subtotal / کل رقم</span><span id="subtotal">Rs. 0</span></div>
-        <div class="line"><span>Delivery / ڈلیوری چارجز</span><span id="delivery">Rs. 100</span></div>
-        <div class="total"><span>Total / ٹوٹل بل</span><span id="total">Rs. 100</span></div>
-      </div>
-
-      <button type="button" class="order-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp / واٹس ایپ پر آرڈر کریں (0349-7220724)</button>
-    </div>
+    <footer>
+      <p><strong>Shami Go</strong> — Chowk Azam | WhatsApp: <span class="ltr-num" dir="ltr">0349-7220724</span></p>
+    </footer>
   </div>
 
   <script>
-    const PRICES = { fried: 80, frozen: 70 };
-    const FREE_QTY = 12;
-    const state = { fried: 0, frozen: 0, payment: 'Cash on Delivery', locationUrl: '' };
+    const PRICES = {
+      fried: 80,
+      frozen: 70
+    };
 
-    function changeQty(type, delta) {
-      state[type] = Math.max(0, state[type] + delta);
-      document.getElementById('qty-' + type).textContent = state[type];
-      updateTotals();
+    const state = {
+      fried: 0,
+      frozen: 0,
+      gpsLink: ''
+    };
+
+    function updateQty(type, change) {
+      state[type] = Math.max(0, state[type] + change);
+      document.getElementById(`${type}-qty`).textContent = state[type];
+      calculateBill();
     }
 
-    function selectPayment(method) {
-      state.payment = method;
-      document.getElementById('pay-cod').classList.toggle('active', method === 'Cash on Delivery');
-      document.getElementById('pay-ep').classList.toggle('active', method === 'EasyPaisa');
+    function calculateBill() {
+      const friedTotal = state.fried * PRICES.fried;
+      const frozenTotal = state.frozen * PRICES.frozen;
+      const totalItems = state.fried + state.frozen;
+      const subtotal = friedTotal + frozenTotal;
+
+      let delivery = 0;
+      const feeEl = document.getElementById('delivery-fee-text');
+
+      if (totalItems === 0) {
+        delivery = 0;
+        feeEl.innerHTML = 'Rs. 0';
+      } else if (totalItems >= 12) {
+        delivery = 0;
+        feeEl.innerHTML = '<span class="free-badge">FREE (12+ Kababs)</span>';
+      } else {
+        delivery = 100;
+        feeEl.textContent = 'Rs. 100';
+      }
+
+      const grandTotal = subtotal + delivery;
+
+      document.getElementById('sum-fried-count').textContent = state.fried;
+      document.getElementById('sum-fried-total').textContent = friedTotal;
+      document.getElementById('sum-frozen-count').textContent = state.frozen;
+      document.getElementById('sum-frozen-total').textContent = frozenTotal;
+      document.getElementById('grand-total').textContent = grandTotal;
     }
 
-    function shareLocation() {
-      const status = document.getElementById('locStatus');
+    function getGPSLocation() {
+      const statusEl = document.getElementById('gps-status');
       if (!navigator.geolocation) {
-        status.textContent = 'Geolocation is not supported on this browser.';
+        statusEl.style.color = '#dc2626';
+        statusEl.textContent = 'GPS not supported on this browser.';
         return;
       }
-      status.textContent = 'Fetching GPS location...';
+
+      statusEl.style.color = '#4a154b';
+      statusEl.textContent = 'Getting location...';
+
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const { latitude, longitude } = pos.coords;
-          state.locationUrl = `https://maps.google.com/?q=${latitude},${longitude}`;
-          status.textContent = 'Location captured: ' + state.locationUrl;
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          state.gpsLink = `https://maps.google.com/?q=${lat},${lng}`;
+          statusEl.style.color = '#16a34a';
+          statusEl.textContent = '✔ Location attached!';
         },
         () => {
-          status.textContent = 'Location permission denied. Please allow location or type your address.';
-        }
+          statusEl.style.color = '#dc2626';
+          statusEl.textContent = 'Location permission denied. Please type address.';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
       );
     }
 
-    function updateTotals() {
-      const qty = state.fried + state.frozen;
-      const subtotal = state.fried * PRICES.fried + state.frozen * PRICES.frozen;
-      const delivery = qty === 0 ? 100 : (qty >= FREE_QTY ? 0 : 100);
-      const total = subtotal + delivery;
-      document.getElementById('subtotal').textContent = 'Rs. ' + subtotal;
-      document.getElementById('delivery').textContent = delivery === 0 ? 'FREE' : 'Rs. ' + delivery;
-      document.getElementById('total').textContent = 'Rs. ' + total;
-
-      const bEn = document.getElementById('bEn');
-      const bUr = document.getElementById('bUr');
-      if (qty >= FREE_QTY) {
-        bEn.textContent = 'Congratulations! You unlocked FREE Delivery (12+ Kababs).';
-        bUr.textContent = 'مبارک ہو! 12 یا اس سے زیادہ کباب پر ڈلیوری بالکل مفت ہے۔';
-      } else if (qty > 0) {
-        const rem = FREE_QTY - qty;
-        bEn.textContent = `Add ${rem} more Kabab(s) for FREE Delivery (currently Rs. 100 delivery).`;
-        bUr.textContent = `مفت ڈلیوری کے لیے ${rem} کباب اور شامل کریں (ابھی 100 روپے ڈلیوری ہے)۔`;
-      } else {
-        bEn.textContent = 'Free Delivery on 12+ Kababs | Below 12 Kababs: Rs. 100 delivery';
-        bUr.textContent = '12 یا اس سے زیادہ کباب پر مفت ڈلیوری | 12 سے کم پر 100 روپے ڈلیوری';
-      }
-    }
-
     function sendWhatsAppOrder() {
-      const qty = state.fried + state.frozen;
-      const subtotal = state.fried * PRICES.fried + state.frozen * PRICES.frozen;
-      if (qty === 0) {
-        alert('Please add at least one Fried or Frozen Shami Kabab.');
+      const totalItems = state.fried + state.frozen;
+      if (totalItems === 0) {
+        alert('Please select at least 1 Shami Kabab / کم از کم 1 کباب منتخب کریں۔');
         return;
       }
-      const name = document.getElementById('custName').value.trim() || 'Not provided';
-      const address = document.getElementById('custAddress').value.trim() || 'Not provided';
-      const delivery = qty >= FREE_QTY ? 0 : 100;
-      const total = subtotal + delivery;
-      const orderId = '#SG-' + Math.floor(1000 + Math.random() * 9000);
 
-      let msg = `*Shami Go Order (${orderId})*\n`;
-      msg += `Name: ${name}\n`;
-      if (state.fried > 0) msg += `Fried Shami Kabab x ${state.fried} = Rs. ${state.fried * PRICES.fried}\n`;
-      if (state.frozen > 0) msg += `Frozen Shami Kabab x ${state.frozen} = Rs. ${state.frozen * PRICES.frozen}\n`;
-      msg += `Subtotal: Rs. ${subtotal}\n`;
-      msg += `Delivery: ${delivery === 0 ? 'FREE' : 'Rs. ' + delivery}\n`;
-      msg += `*Total: Rs. ${total}*\n`;
-      msg += `Payment: ${state.payment}\n`;
-      msg += `Address: ${address}\n`;
-      if (state.locationUrl) msg += `Location: ${state.locationUrl}\n`;
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
 
-      const url = 'https://wa.me/923497220724?text=' + encodeURIComponent(msg);
+      if (!name || !phone || (!address && !state.gpsLink)) {
+        alert('Please enter your Name, Mobile Number, and Address or GPS Location.');
+        return;
+      }
+
+      const friedTotal = state.fried * PRICES.fried;
+      const frozenTotal = state.frozen * PRICES.frozen;
+      const delivery = totalItems >= 12 ? 0 : 100;
+      const grandTotal = friedTotal + frozenTotal + delivery;
+
+      let message = `*New Order — Shami Go (Chowk Azam)*\n\n`;
+      if (state.fried > 0) {
+        message += `• Fried Shami Kabab: ${state.fried} × Rs. 80 = Rs. ${friedTotal}\n`;
+      }
+      if (state.frozen > 0) {
+        message += `• Frozen Shami Kabab: ${state.frozen} × Rs. 70 = Rs. ${frozenTotal}\n`;
+      }
+      message += `• Delivery: ${delivery === 0 ? 'FREE (12+ Kababs)' : 'Rs. ' + delivery}\n`;
+      message += `*Total Bill: Rs. ${grandTotal}*\n\n`;
+      message += `*Customer Details:*\n`;
+      message += `Name: ${name}\n`;
+      message += `Phone: ${phone}\n`;
+      if (address) {
+        message += `Address: ${address}\n`;
+      }
+      if (state.gpsLink) {
+        message += `GPS Location: ${state.gpsLink}\n`;
+      }
+
+      const whatsappNumber = '923497220724';
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
       window.open(url, '_blank');
     }
   </script>
