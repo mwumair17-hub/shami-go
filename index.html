@@ -118,7 +118,7 @@
   </header>
 
   <div class="container">
-    <div class="banner" id="deliveryBanner">Free Delivery on orders Rs. 800+ | Below Rs. 800: Rs. 100 delivery</div>
+    <div class="banner" id="deliveryBanner">Free Delivery on 12+ Kababs | Below 12 Kababs: Rs. 100 delivery</div>
 
     <div class="item-card">
       <div class="item-left">
@@ -184,6 +184,7 @@
 
   <script>
     const PRICES = { fried: 80, frozen: 70 };
+    const FREE_DELIVERY_QTY = 12;
     const state = { fried: 0, frozen: 0, payment: 'Cash on Delivery', locationUrl: '' };
 
     function changeQty(type, delta) {
@@ -218,31 +219,33 @@
     }
 
     function updateTotals() {
+      const totalQty = state.fried + state.frozen;
       const subtotal = state.fried * PRICES.fried + state.frozen * PRICES.frozen;
-      const delivery = subtotal === 0 ? 100 : (subtotal >= 800 ? 0 : 100);
+      const delivery = totalQty === 0 ? 100 : (totalQty >= FREE_DELIVERY_QTY ? 0 : 100);
       const total = subtotal + delivery;
       document.getElementById('subtotal').textContent = 'Rs. ' + subtotal;
       document.getElementById('delivery').textContent = delivery === 0 ? 'FREE' : 'Rs. ' + delivery;
       document.getElementById('total').textContent = 'Rs. ' + total;
       const banner = document.getElementById('deliveryBanner');
-      if (subtotal >= 800) {
-        banner.textContent = 'Congratulations! You unlocked FREE Delivery.';
-      } else if (subtotal > 0) {
-        banner.textContent = `Add Rs. ${800 - subtotal} more for FREE Delivery (currently Rs. 100 delivery).`;
+      if (totalQty >= FREE_DELIVERY_QTY) {
+        banner.textContent = 'Congratulations! You unlocked FREE Delivery (12+ Kababs).';
+      } else if (totalQty > 0) {
+        banner.textContent = `Add ${FREE_DELIVERY_QTY - totalQty} more Kabab(s) for FREE Delivery (currently Rs. 100 delivery).`;
       } else {
-        banner.textContent = 'Free Delivery on orders Rs. 800+ | Below Rs. 800: Rs. 100 delivery';
+        banner.textContent = 'Free Delivery on 12+ Kababs | Below 12 Kababs: Rs. 100 delivery';
       }
     }
 
     function sendWhatsAppOrder() {
+      const totalQty = state.fried + state.frozen;
       const subtotal = state.fried * PRICES.fried + state.frozen * PRICES.frozen;
-      if (subtotal === 0) {
+      if (totalQty === 0) {
         alert('Please add at least one Fried or Frozen Shami Kabab.');
         return;
       }
       const name = document.getElementById('custName').value.trim() || 'Not provided';
       const address = document.getElementById('custAddress').value.trim() || 'Not provided';
-      const delivery = subtotal >= 800 ? 0 : 100;
+      const delivery = totalQty >= FREE_DELIVERY_QTY ? 0 : 100;
       const total = subtotal + delivery;
       const orderId = '#SG-' + Math.floor(1000 + Math.random() * 9000);
 
