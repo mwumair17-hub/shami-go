@@ -3,172 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shami Go - Chowk Azam</title>
+    <title>Shami Go - Chowk Azam | شامی گو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #fdf8f2;
-            color: #333;
+            background: linear-gradient(135deg, #fff8eb 0%, #ffe6cc 100%);
+            color: #2c1810;
+        }
+        .urdu {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            direction: rtl;
+            line-height: 2;
         }
         header {
-            background-color: #b71c1c;
-            color: white;
+            background: linear-gradient(135deg, #8e0e00 0%, #c62828 100%);
+            color: #ffffff;
             text-align: center;
-            padding: 25px 15px;
-            border-bottom: 4px solid #ffb300;
+            padding: 35px 15px 30px;
+            border-bottom: 5px solid #ffb300;
+            box-shadow: 0 4px 15px rgba(142, 14, 0, 0.3);
         }
         header h1 {
             margin: 0;
-            font-size: 2.2em;
-            letter-spacing: 1px;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
-        header p {
-            margin: 8px 0 0;
-            font-size: 1.1em;
+        header .sub-en {
+            margin: 6px 0 2px;
+            font-size: 1.05em;
             color: #ffe082;
+            font-weight: 600;
         }
-        .delivery-badge {
-            background-color: #2e7d32;
-            color: white;
+        header .sub-ur {
+            margin: 4px 0 0;
+            font-size: 1.25em;
+            color: #ffffff;
+        }
+        .delivery-banner {
+            background: linear-gradient(90deg, #ff8f00, #ffb300, #ff8f00);
+            color: #2c1810;
             text-align: center;
-            padding: 10px;
-            font-weight: bold;
-            font-size: 1em;
+            padding: 12px 10px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .delivery-banner .en {
+            display: block;
+            font-size: 0.95em;
+        }
+        .delivery-banner .ur {
+            display: block;
+            font-size: 1.1em;
+            margin-top: 2px;
         }
         .container {
-            max-width: 600px;
-            margin: 20px auto;
+            max-width: 620px;
+            margin: 25px auto;
             padding: 0 15px;
         }
         .card {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            border-left: 6px solid #d84315;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(142, 14, 0, 0.08);
+            border-top: 5px solid #c62828;
+            transition: transform 0.2s ease;
         }
-        .card h2 {
-            margin-top: 0;
-            color: #b71c1c;
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px dashed #ffd54f;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .urdu-title {
-            font-size: 1.2em;
-            direction: rtl;
+        .card-header h2 {
+            margin: 0;
+            font-size: 1.4em;
+            color: #8e0e00;
         }
-        .desc {
-            color: #555;
+        .card-header .urdu-title {
+            font-size: 1.35em;
+            color: #d84315;
+            font-weight: 700;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #fff3e0;
+            color: #e65100;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            border: 1px solid #ffcc80;
+        }
+        .desc-en {
+            color: #4e342e;
+            font-size: 0.98em;
             line-height: 1.6;
-            margin: 10px 0 15px;
+            margin: 0 0 8px;
         }
-        .urdu-desc {
-            direction: rtl;
+        .desc-ur {
+            color: #3e2723;
+            font-size: 1.1em;
             text-align: right;
-            font-size: 1.05em;
-            color: #444;
+            margin: 0 0 18px;
         }
         .btn-whatsapp {
-            display: block;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             width: 100%;
             box-sizing: border-box;
-            background-color: #25D366;
-            color: white;
+            background: linear-gradient(135deg, #1ebe5d 0%, #128c7e 100%);
+            color: #ffffff;
             text-align: center;
-            padding: 12px;
-            border-radius: 8px;
+            padding: 12px 16px;
+            border-radius: 12px;
             text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1em;
-            transition: background 0.3s;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(30, 190, 93, 0.35);
+            transition: opacity 0.2s;
         }
         .btn-whatsapp:hover {
-            background-color: #1ebe5d;
+            opacity: 0.92;
+        }
+        .btn-whatsapp .btn-en {
+            font-size: 1.05em;
+        }
+        .btn-whatsapp .btn-ur {
+            font-size: 1.05em;
+            margin-top: 2px;
         }
         .contact-box {
             text-align: center;
-            background: #fff3e0;
-            padding: 20px;
-            border-radius: 12px;
-            margin-top: 25px;
-            border: 1px dashed #ff9800;
-        }
-        .call-btn {
-            display: inline-block;
-            margin-top: 10px;
-            background-color: #d84315;
-            color: white;
-            padding: 10px 25px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        footer {
-            text-align: center;
-            padding: 15px;
-            font-size: 0.9em;
-            color: #777;
+            background: linear-gradient(135deg, #2c1810 0%, #4e2a1e 100%);
+            color: #ffffff;
+            padding: 25px 20px;
+            border-radius: 16px;
             margin-top: 30px;
-        }
-    </style>
-</head>
-<body>
-
-    <header>
-        <h1>SHAMI GO</h1>
-        <p>Delicious Homemade Shami Kababs</p>
-    </header>
-
-    <div class="delivery-badge">
-        🚚 ڈلیوری صرف چوک اعظم میں دستیاب ہے | Delivery Only in Chowk Azam
-    </div>
-
-    <div class="container">
-
-        <!-- Fried Shami Kabab -->
-        <div class="card">
-            <h2>
-                <span>Fried Shami Kabab</span>
-                <span class="urdu-title">فرائیڈ شامی کباب</span>
-            </h2>
-            <p class="desc">Freshly fried, hot, and crispy Shami kababs ready to eat.</p>
-            <p class="urdu-desc">گرما گرم اور خستہ فرائیڈ شامی کباب، فوراً کھانے کے لیے تیار۔</p>
-            
-            <a class="btn-whatsapp" href="https://wa.me/923497220724?text=Assalam-o-Alaikum!%20Mujhe%20Fried%20Shami%20Kabab%20order%20karne%20hain." target="_blank">
-                📲 Order on WhatsApp (واٹس ایپ پر آرڈر کریں)
-            </a>
-        </div>
-
-        <!-- Frozen Shami Kabab -->
-        <div class="card">
-            <h2>
-                <span>Frozen Shami Kabab</span>
-                <span class="urdu-title">فروزن شامی کباب</span>
-            </h2>
-            <p class="desc">Hygienically packed frozen Shami kababs. Store in freezer and fry anytime.</p>
-            <p class="urdu-desc">معیاری اور صاف ستھرے فروزن شامی کباب، فریزر میں محفوظ کریں اور جب چاہیں فرائی کریں۔</p>
-            
-            <a class="btn-whatsapp" href="https://wa.me/923497220724?text=Assalam-o-Alaikum!%20Mujhe%20Frozen%20Shami%20Kabab%20order%20karne%20hain." target="_blank">
-                📲 Order on WhatsApp (واٹس ایپ پر آرڈر کریں)
-            </a>
-        </div>
-
-        <!-- Direct Contact Section -->
-        <div class="contact-box">
-            <h3 style="margin-top:0; color:#b71c1c;">براہِ راست رابطہ یا آرڈر کے لیے کال کریں</h3>
-            <p style="font-size:1.2em; font-weight:bold; margin:5px 0;">0349-7220724</p>
-            <a class="call-btn" href="tel:+923497220724">📞 Call Now (ابھی کال کریں)</a>
-        </div>
-
-    </div>
-
-    <footer>
-        © 2026 Shami Go - Chowk Azam
-    </footer>
-
-</body>
-</html>
+            border: 2px solid #ffb300;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15
