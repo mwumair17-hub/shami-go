@@ -5,100 +5,283 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shami Go — شامی گو</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Tahoma, sans-serif; }
-    body { background: #faf7f2; color: #1c1917; padding-bottom: 60px; }
-    .ur { direction: rtl; text-align: right; font-size: 1rem; margin-top: 3px; }
-    .ur-c { direction: rtl; text-align: center; font-size: 1rem; margin-top: 4px; }
+    :root {
+      --bg: #f8f5fc;
+      --card: #ffffff;
+      --purple-dark: #3b0764;
+      --purple: #6b21a8;
+      --purple-mid: #7e22ce;
+      --purple-soft: #f3e8ff;
+      --purple-border: #d8b4fe;
+      --gold: #eab308;
+      --gold-soft: #fef9c3;
+      --text: #1e1b2e;
+      --muted: #5b5470;
+      --green: #15803d;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background: linear-gradient(180deg, #f8f5fc 0%, #ede9fe 100%);
+      color: var(--text);
+      padding-bottom: 70px;
+      min-height: 100vh;
+    }
+    .ur {
+      direction: rtl;
+      text-align: right;
+      font-size: 1rem;
+      margin-top: 3px;
+    }
+    .ur-c {
+      direction: rtl;
+      text-align: center;
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
     header {
-      background: #7f1d1d;
+      background: linear-gradient(135deg, #2e1065 0%, #581c87 55%, #7e22ce 100%);
       color: #fff;
-      padding: 20px 15px;
+      padding: 22px 16px;
       text-align: center;
-      border-bottom: 4px solid #d97706;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(59, 7, 100, 0.22);
     }
-    header h1 { font-size: 1.8rem; }
-    header p { color: #fde68a; margin-top: 4px; font-size: 0.92rem; }
-    .container { max-width: 640px; margin: 16px auto; padding: 0 14px; }
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    header p {
+      color: #f3e8ff;
+      margin-top: 4px;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+    header .ur-c {
+      color: #fde047;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
     .banner {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      padding: 12px;
-      border-radius: 10px;
-      text-align: center;
-      font-weight: bold;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-    }
-    .card {
-      background: #fff;
-      border: 1px solid #e7e5e4;
+      background: linear-gradient(90deg, #f3e8ff, #fef9c3, #f3e8ff);
+      border: 1.5px solid var(--purple-border);
+      color: var(--purple-dark);
+      padding: 12px 14px;
       border-radius: 14px;
-      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(107, 33, 168, 0.08);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--purple-border);
+      border-left: 5px solid var(--purple);
+      border-radius: 16px;
+      padding: 13px;
       margin-bottom: 14px;
       display: flex;
-      gap: 12px;
+      gap: 13px;
       align-items: center;
+      box-shadow: 0 6px 16px rgba(88, 28, 135, 0.07);
     }
     .thumb {
-      width: 110px;
-      height: 110px;
+      width: 112px;
+      height: 112px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 12px;
       flex-shrink: 0;
-      border: 1px solid #e7e5e4;
+      border: 2px solid var(--purple-border);
     }
-    .info { flex: 1; }
-    .info h2 { font-size: 1.05rem; color: #7f1d1d; }
-    .info p { font-size: 0.84rem; color: #57534e; margin-top: 4px; }
+    .info {
+      flex: 1;
+    }
+    .info h2 {
+      font-size: 1.05rem;
+      color: var(--purple-dark);
+      font-weight: 800;
+    }
+    .info p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
     .bottom-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--purple-border);
       gap: 8px;
       flex-wrap: wrap;
     }
-    .price { font-weight: bold; color: #991b1b; font-size: 0.95rem; }
-    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .price {
+      font-weight: 800;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .btn {
-      width: 32px; height: 32px; border-radius: 8px; border: 1px solid #d6d3d1;
-      background: #fff; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+      width: 33px;
+      height: 33px;
+      border-radius: 9px;
+      border: 1.5px solid var(--purple-border);
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .btn.add { background: #7f1d1d; color: #fff; border-color: #7f1d1d; }
-    .qty { min-width: 22px; text-align: center; font-weight: bold; }
+    .btn.add {
+      background: linear-gradient(135deg, var(--purple), var(--purple-mid));
+      color: #fff;
+      border-color: var(--purple-dark);
+    }
+    .qty {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
     .box {
-      background: #fff;
-      border: 1px solid #e7e5e4;
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 16px;
+      background: var(--card);
+      border: 1.5px solid var(--purple-border);
+      border-top: 4px solid var(--purple);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 18px;
+      box-shadow: 0 8px 20px rgba(59, 7, 100, 0.08);
     }
-    .box h3 { color: #7f1d1d; margin-bottom: 12px; font-size: 1.05rem; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.86rem; font-weight: bold; margin-bottom: 5px; }
+    .box h3 {
+      color: var(--purple-dark);
+      margin-bottom: 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--purple-dark);
+    }
     .field input, .field textarea {
-      width: 100%; padding: 10px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 0.95rem;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--purple-border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fdfcff;
     }
-    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--purple);
+      background: #fff;
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
     .pay-btn {
-      padding: 10px; border: 1px solid #d6d3d1; border-radius: 8px; background: #fff;
-      font-weight: bold; cursor: pointer; font-size: 0.88rem;
+      padding: 10px;
+      border: 1.5px solid var(--purple-border);
+      border-radius: 10px;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text);
     }
-    .pay-btn.active { border-color: #7f1d1d; background: #fef2f2; color: #7f1d1d; }
+    .pay-btn.active {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+    }
+
     .loc-btn {
-      width: 100%; padding: 10px; margin-top: 6px; border: 1px dashed #d97706;
-      background: #fffbeb; color: #78350f; border-radius: 8px; font-weight: bold; cursor: pointer;
+      width: 100%;
+      padding: 10px;
+      margin-top: 7px;
+      border: 1.5px dashed var(--purple);
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .loc-msg { font-size: 0.82rem; color: #15803d; margin-top: 6px; word-break: break-all; }
-    .line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 0.92rem; }
+    .loc-msg {
+      font-size: 0.82rem;
+      color: var(--green);
+      margin-top: 6px;
+      word-break: break-all;
+      font-weight: 600;
+    }
+
+    .summary-box {
+      background: #f8f5fc;
+      border: 1px solid var(--purple-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+    .line {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+      font-size: 0.92rem;
+    }
     .total {
-      display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px;
-      border-top: 1px solid #e7e5e4; font-weight: bold; font-size: 1.05rem; color: #7f1d1d;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--purple-border);
+      font-weight: 800;
+      font-size: 1.06rem;
+      color: var(--purple-dark);
     }
+
     .order-btn {
-      width: 100%; margin-top: 14px; padding: 13px; border: none; border-radius: 10px;
-      background: #15803d; color: #fff; font-size: 1rem; font-weight: bold; cursor: pointer;
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(21, 128, 61, 0.25);
     }
   </style>
 </head>
@@ -172,9 +355,11 @@
         </div>
       </div>
 
-      <div class="line"><span>Subtotal / کل رقم</span><span id="subtotal">Rs. 0</span></div>
-      <div class="line"><span>Delivery / ڈلیوری چارجز</span><span id="delivery">Rs. 100</span></div>
-      <div class="total"><span>Total / ٹوٹل بل</span><span id="total">Rs. 100</span></div>
+      <div class="summary-box">
+        <div class="line"><span>Subtotal / کل رقم</span><span id="subtotal">Rs. 0</span></div>
+        <div class="line"><span>Delivery / ڈلیوری چارجز</span><span id="delivery">Rs. 100</span></div>
+        <div class="total"><span>Total / ٹوٹل بل</span><span id="total">Rs. 100</span></div>
+      </div>
 
       <button type="button" class="order-btn" onclick="sendWhatsAppOrder()">Order on WhatsApp / واٹس ایپ پر آرڈر کریں (0349-7220724)</button>
     </div>
