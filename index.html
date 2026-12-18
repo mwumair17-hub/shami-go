@@ -1,7 +1,3 @@
-سمیر، بالکل! میں نے آپ کے Shami Go کے فائنل index.html کوڈ میں یہ تینوں تبدیلیاں کر دی ہیں:
- * ہارد بلنکنگ + پلم/گولڈ باکس: فری ڈلیوری والے باکس کا ہلکا پیلا/کریم رنگ ہٹا کر اسے گہرے Plum/Gold میں کر دیا ہے اور تیز Hard Blink اینیمیشن لگا دی ہے۔
- * 12+ کباب پر مبارکباد کا میسج: جیسے ہی کباب کی تعداد 12 یا اس سے زیادہ ہوگی، بینر اور آرڈر سمری دونوں میں لائیو بلنکنگ بیج آئے گا: "مبارک ہو! آپ کی ڈلیوری بالکل فری ہے 🎉" (اور اگر 1–11 کباب ہوں تو بتائے گا کہ "فری ڈلیوری کے لیے مزید X کباب شامل کریں").
- * ہیڈر اور بینر کا گیپ: پچھلی بار والا اوورلیپ بھی ٹھیک کر دیا ہے۔
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,7 +49,6 @@
       display: inline-block;
     }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
       color: #fff;
@@ -95,14 +90,12 @@
       margin-top: 2px;
     }
 
-    /* Container */
     .container {
       max-width: 760px;
       margin: 14px auto 0;
       padding: 0 14px;
     }
 
-    /* Hard Blinking Delivery Box */
     .delivery-banner {
       background: linear-gradient(135deg, #3b0d3c 0%, #6b1d6c 100%);
       border: 2px solid #fbbf24;
@@ -175,7 +168,6 @@
       }
     }
 
-    /* Menu Cards */
     .menu-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -292,7 +284,6 @@
       text-align: center;
     }
 
-    /* Order Form & Summary */
     .order-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -727,4 +718,3 @@
   </script>
 </body>
 </html>
-
