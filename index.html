@@ -95,7 +95,7 @@
 
     /* Container */
     .container {
-      max-width: 680px;
+      max-width: 760px;
       margin: -18px auto 0;
       padding: 0 14px;
     }
@@ -133,7 +133,7 @@
 
     @media (min-width: 560px) {
       .menu-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
@@ -156,7 +156,7 @@
     .card-img-wrap {
       position: relative;
       width: 100%;
-      height: 190px;
+      height: 175px;
       background: #f3e8f4;
     }
 
@@ -174,32 +174,32 @@
       background: var(--primary);
       color: #fff;
       font-weight: 700;
-      font-size: 14px;
-      padding: 5px 12px;
+      font-size: 13px;
+      padding: 5px 11px;
       border-radius: 999px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
     }
 
     .card-body {
-      padding: 16px;
+      padding: 15px;
     }
 
     .card-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--primary-dark);
     }
 
     .card-title-urdu {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--primary-light);
       margin-bottom: 6px;
     }
 
     .card-desc {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .qty-control {
@@ -395,8 +395,8 @@
   <header>
     <div class="badge-area">📍 Delivery Only in Chowk Azam</div>
     <h1>Shami Go</h1>
-    <p class="tagline">Ghar Jesa Zaika — Freshly Made Fried & Frozen Shami Kababs</p>
-    <p class="urdu urdu-tagline">گھر جیسا ذائقہ — تازہ فرائیڈ اور فروزن شامی کباب</p>
+    <p class="tagline">Ghar Jesa Zaika — Fresh Fried & Frozen Kababs + Desi Batair</p>
+    <p class="urdu urdu-tagline">گھر جیسا ذائقہ — تازہ فرائیڈ، فروزن شامی کباب اور دیسی بٹیر</p>
   </header>
 
   <div class="container">
@@ -450,6 +450,28 @@
           </div>
         </div>
       </div>
+
+      <!-- Desi Batair (Live) -->
+      <div class="card">
+        <div>
+          <div class="card-img-wrap">
+            <img src="desi-batair.jpg" alt="Desi Batair Live" onerror="this.src='https://placehold.co/600x400/2f0b30/fde68a?text=Desi+Batair+Live'" />
+            <span class="price-pill">Rs. 250–300 / pc</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Desi Batair (Live)</h2>
+            <p class="urdu card-title-urdu">دیسی بٹیر (زندہ)</p>
+            <p class="card-desc">Healthy live desi quail; final rate Rs. 250 to 300 by size.</p>
+          </div>
+        </div>
+        <div class="card-body" style="padding-top: 0;">
+          <div class="qty-control">
+            <button type="button" class="qty-btn" onclick="updateQty('batair', -1)">−</button>
+            <span class="qty-value" id="batair-qty">0</span>
+            <button type="button" class="qty-btn" onclick="updateQty('batair', 1)">+</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Order Details & Summary -->
@@ -467,6 +489,10 @@
         <span>Frozen Shami Kabab (<span id="sum-frozen-count">0</span> × Rs. 70)</span>
         <strong>Rs. <span id="sum-frozen-total">0</span></strong>
       </div>
+      <div class="summary-row">
+        <span>Desi Batair Live (<span id="sum-batair-count">0</span> × Rs. 250–300)</span>
+        <strong>Rs. <span id="sum-batair-total">0</span></strong>
+      </div>
       <div class="summary-row muted">
         <span>Delivery Charges (Chowk Azam)</span>
         <span id="delivery-fee-text">Rs. 0</span>
@@ -475,7 +501,7 @@
       <hr class="summary-divider" />
 
       <div class="summary-total">
-        <span>Total Bill</span>
+        <span>Estimated Total Bill</span>
         <span>Rs. <span id="grand-total">0</span></span>
       </div>
 
@@ -511,12 +537,15 @@
   <script>
     const PRICES = {
       fried: 80,
-      frozen: 70
+      frozen: 70,
+      batairMin: 250,
+      batairMax: 300
     };
 
     const state = {
       fried: 0,
       frozen: 0,
+      batair: 0,
       gpsLink: ''
     };
 
@@ -526,19 +555,29 @@
       calculateBill();
     }
 
+    function formatRange(qty, minUnit, maxUnit) {
+      if (qty === 0) return '0';
+      const minTotal = qty * minUnit;
+      const maxTotal = qty * maxUnit;
+      return `${minTotal}–${maxTotal}`;
+    }
+
     function calculateBill() {
       const friedTotal = state.fried * PRICES.fried;
       const frozenTotal = state.frozen * PRICES.frozen;
-      const totalItems = state.fried + state.frozen;
-      const subtotal = friedTotal + frozenTotal;
+      const kababCount = state.fried + state.frozen;
+      const hasAnyItem = kababCount + state.batair > 0;
+
+      const batairMinTotal = state.batair * PRICES.batairMin;
+      const batairMaxTotal = state.batair * PRICES.batairMax;
 
       let delivery = 0;
       const feeEl = document.getElementById('delivery-fee-text');
 
-      if (totalItems === 0) {
+      if (!hasAnyItem) {
         delivery = 0;
         feeEl.innerHTML = 'Rs. 0';
-      } else if (totalItems >= 12) {
+      } else if (kababCount >= 12) {
         delivery = 0;
         feeEl.innerHTML = '<span class="free-badge">FREE (12+ Kababs)</span>';
       } else {
@@ -546,13 +585,20 @@
         feeEl.textContent = 'Rs. 100';
       }
 
-      const grandTotal = subtotal + delivery;
+      const subtotalMin = friedTotal + frozenTotal + batairMinTotal;
+      const subtotalMax = friedTotal + frozenTotal + batairMaxTotal;
+      const grandMin = subtotalMin + delivery;
+      const grandMax = subtotalMax + delivery;
 
       document.getElementById('sum-fried-count').textContent = state.fried;
       document.getElementById('sum-fried-total').textContent = friedTotal;
       document.getElementById('sum-frozen-count').textContent = state.frozen;
       document.getElementById('sum-frozen-total').textContent = frozenTotal;
-      document.getElementById('grand-total').textContent = grandTotal;
+      document.getElementById('sum-batair-count').textContent = state.batair;
+      document.getElementById('sum-batair-total').textContent = formatRange(state.batair, PRICES.batairMin, PRICES.batairMax);
+
+      document.getElementById('grand-total').textContent =
+        grandMin === grandMax ? `${grandMin}` : `${grandMin}–${grandMax}`;
     }
 
     function getGPSLocation() {
@@ -583,9 +629,11 @@
     }
 
     function sendWhatsAppOrder() {
-      const totalItems = state.fried + state.frozen;
+      const kababCount = state.fried + state.frozen;
+      const totalItems = kababCount + state.batair;
+
       if (totalItems === 0) {
-        alert('Please select at least 1 Shami Kabab / کم از کم 1 کباب منتخب کریں۔');
+        alert('Please select at least 1 item / کم از کم 1 آئٹم منتخب کریں۔');
         return;
       }
 
@@ -600,8 +648,12 @@
 
       const friedTotal = state.fried * PRICES.fried;
       const frozenTotal = state.frozen * PRICES.frozen;
-      const delivery = totalItems >= 12 ? 0 : 100;
-      const grandTotal = friedTotal + frozenTotal + delivery;
+      const batairMinTotal = state.batair * PRICES.batairMin;
+      const batairMaxTotal = state.batair * PRICES.batairMax;
+      const delivery = kababCount >= 12 ? 0 : 100;
+
+      const grandMin = friedTotal + frozenTotal + batairMinTotal + delivery;
+      const grandMax = friedTotal + frozenTotal + batairMaxTotal + delivery;
 
       let message = `*New Order — Shami Go (Chowk Azam)*\n\n`;
       if (state.fried > 0) {
@@ -610,8 +662,11 @@
       if (state.frozen > 0) {
         message += `• Frozen Shami Kabab: ${state.frozen} × Rs. 70 = Rs. ${frozenTotal}\n`;
       }
+      if (state.batair > 0) {
+        message += `• Desi Batair (Live): ${state.batair} × Rs. 250–300 = Rs. ${batairMinTotal}–${batairMaxTotal}\n`;
+      }
       message += `• Delivery: ${delivery === 0 ? 'FREE (12+ Kababs)' : 'Rs. ' + delivery}\n`;
-      message += `*Total Bill: Rs. ${grandTotal}*\n\n`;
+      message += `*Estimated Total Bill: Rs. ${grandMin === grandMax ? grandMin : grandMin + '–' + grandMax}*\n\n`;
       message += `*Customer Details:*\n`;
       message += `Name: ${name}\n`;
       message += `Phone: ${phone}\n`;
